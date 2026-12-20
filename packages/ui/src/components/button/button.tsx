@@ -8,9 +8,9 @@ export const Button = (props: ButtonProps) => {
   const {
     type = 'button',
     label,
-    variant = 'primary',
-    surface = 2,
-    size = 'medium',
+    variant = 'secondary',
+    surface = 1,
+    size,
     icon,
     to,
     target,
@@ -27,7 +27,7 @@ export const Button = (props: ButtonProps) => {
     label && icon && styles.iconAndLabel,
     styles[`variant-${variant}`],
     !label && icon && styles.square,
-    styles[`size-${size}`],
+    size && styles[`size-${size}`],
     styles.container,
     className,
   );

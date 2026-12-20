@@ -5,12 +5,13 @@
   "scripts": {
     "atlas:": "pnpm --filter atlas",
     "avalon:": "pnpm --filter avalon",
+    "bullet-journal:": "pnpm --filter bullet-journal",
     "drunk:": "pnpm --filter drunk",
     "my-website:": "pnpm --filter my-website",
     "ui:": "pnpm --filter @mono/ui",
     "firebase:": "pnpm --filter firebase",
     "build": "pnpm -r build",
-    "lint": "pnpm atlas: lint && pnpm avalon: lint && pnpm firebase: lint"
+    "lint": "pnpm atlas: lint && pnpm avalon: lint && pnpm bullet-journal: lint && pnpm firebase: lint"
   },
   "devDependencies": {
     "@rolldown/plugin-babel": "^0.2.3",

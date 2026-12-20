@@ -1,0 +1,33 @@
+{
+  "name": "bullet-journal",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "preview": "vite preview",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint --fix",
+    "deploy": "pnpm build && pnpm exec firebase deploy"
+  },
+  "dependencies": {
+    "@mono/firebase": "workspace:*",
+    "firebase": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "wouter": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@mono/shared": "workspace:*",
+    "@rolldown/plugin-babel": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "babel-plugin-react-compiler": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

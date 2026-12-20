@@ -6,7 +6,7 @@
   border: none;
   cursor: pointer;
   color: var(--color-text-primary);
-  gap: var(--space-medium);
+  gap: var(--space-small);
   text-decoration: none;
 
   :disabled {
@@ -20,6 +20,7 @@
   }
 
   .icon {
+    /* font-size: var(--icon-size-medium); */
   }
 }
 

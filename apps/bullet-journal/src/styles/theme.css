@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --roundness: 6px;
+
+  /* Colours */
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-outline: #333;
+  --color-text-primary: rgb(255 255 255 / 90%);
+  --color-text-secondary: rgb(255 255 255 / 70%);
+  --color-text-tertiary: rgb(255 255 255 / 45%);
+  --color-accent: #e8c26a;
+  --color-on-accent: #121212;
+  --color-danger: #ef6b6b;
+}

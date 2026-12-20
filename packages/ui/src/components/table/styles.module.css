@@ -1,0 +1,100 @@
+.container {
+  border-radius: var(--roundness);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-medium);
+
+  .controlsRow {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-medium);
+    align-items: center;
+
+    .tabs {
+      display: flex;
+      flex-direction: row;
+      gap: var(--space-small);
+      background-color: var(--color-surface-1);
+      padding: var(--space-small);
+      border-radius: var(--roundness);
+
+      .tab {
+        padding-inline: var(--space-medium);
+        padding-block: var(--space-small);
+        border-radius: var(--roundness);
+      }
+
+      .tabSelected {
+        background-color: var(--color-surface-2);
+      }
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: row;
+      flex: 1;
+      justify-content: flex-end;
+    }
+  }
+
+  .columns {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+
+    .column {
+      position: relative;
+      flex: 0 0 var(--column-width);
+      min-width: 100px;
+    }
+
+    .headerCell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-small);
+      font-weight: bold;
+      background-color: var(--color-surface-1);
+      padding: var(--space-small) var(--space-medium);
+      min-height: 40px;
+
+      .icon {
+        flex-shrink: 0;
+      }
+
+      .heading {
+        flex: 1;
+      }
+
+      .sortIcon {
+      }
+    }
+
+    .cell {
+      padding: var(--space-small) var(--space-medium);
+      border: 1px solid var(--color-surface-2);
+      min-height: 40px;
+    }
+
+    .cell-number {
+      text-align: right;
+    }
+
+    .resizeHandle {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      width: 6px;
+      height: 100%;
+      cursor: col-resize;
+      touch-action: none;
+      user-select: none;
+      z-index: 1;
+
+      &:hover {
+        background-color: var(--color-surface-3);
+      }
+    }
+  }
+}

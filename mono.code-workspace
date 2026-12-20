@@ -21,6 +21,7 @@
       "**/*.code-search": true,
       "apps/atlas": true,
       "apps/avalon": true,
+      "apps/drunk": true,
     },
     "search.quickOpen.includeHistory": false,
     "editor.formatOnSave": true,

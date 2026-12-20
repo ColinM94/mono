@@ -9,3 +9,4 @@ export * from './modal/modal.tsx';
 export * from './progressBar/progressBar.tsx';
 export * from './row/row.tsx';
 export * from './statCards/statCards.tsx';
+export * from './table/table.tsx';

@@ -18,6 +18,10 @@
     line-height: 1.5;
     background-color: var(--color-surface-0);
     color: var(--color-text-primary);
+    scroll-behavior: smooth !important;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-surface-2) var(--color-surface-1);
+    scrollbar-arrow-color: var(--color-surface-0);
   }
 
   img,

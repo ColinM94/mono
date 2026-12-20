@@ -1,0 +1,6 @@
+{
+  "extends": ["../../configs/tsconfig.app.json"],
+  "compilerOptions": {
+    "types": ["vite/client", "vite-plugin-pwa/client"]
+  }
+}
