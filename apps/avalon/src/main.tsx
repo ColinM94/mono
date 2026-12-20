@@ -1,19 +1,19 @@
 import * as React from 'react';
 import ReactDOM from 'react-dom/client';
 import { Route, Switch } from 'wouter';
-import { initialiseFirebase } from '@mono/firebase/initialise.ts';
-import { getDocumentSnapshot, setDocument } from '@mono/firebase/firestore.ts';
+import { initialiseFirebase } from '@mono/firebase/initialise';
+import { getDocumentSnapshot, setDocument } from '@mono/firebase/firestore';
 
-import type { User } from 'types/user';
+import type { User } from 'types/user.ts';
 import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
-import { Splash } from 'components/splash/splash.ts';
-import { Toast } from 'components/toast/toast.ts';
-import { InvalidPage } from 'pages/invalidPage/invalidPage.ts';
-import { CharactersPage } from 'pages/charactersPage/charactersPage.ts';
-import { JoinPage } from 'pages/joinPage/joinPage.ts';
-import { MainMenuPage } from 'pages/mainMenu/mainMenuPage.ts';
-import { PlayPage } from 'pages/playPage/playPage.ts';
-import { RulesPage } from 'pages/rulesPage/rulesPage.ts';
+import { Splash } from 'components/splash/splash.tsx';
+import { Toast } from 'components/toast/toast.tsx';
+import { InvalidPage } from 'pages/invalidPage/invalidPage.tsx';
+import { CharactersPage } from 'pages/charactersPage/charactersPage.tsx';
+import { JoinPage } from 'pages/joinPage/joinPage.tsx';
+import { MainMenuPage } from 'pages/mainMenu/mainMenuPage.tsx';
+import { PlayPage } from 'pages/playPage/playPage.tsx';
+import { RulesPage } from 'pages/rulesPage/rulesPage.tsx';
 import { firebaseConfig } from 'constants/config.ts';
 import { initIcons } from 'constants/icons.ts';
 

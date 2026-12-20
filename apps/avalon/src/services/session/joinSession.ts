@@ -1,9 +1,9 @@
-import { getDocument, updateDocument } from '@mono/firebase/firestore.ts';
+import { getDocument, updateDocument } from '@mono/firebase/firestore';
 import type { ApiResponse } from '@mono/shared/types';
 import { handleApiResponseError } from '@mono/shared/utils';
 
-import type { GameSession } from 'types/gameSession';
-import type { User } from 'types/user';
+import type { GameSession } from 'types/gameSession.ts';
+import type { User } from 'types/user.ts';
 import { playerDefault } from 'constants/defaults.ts';
 
 import { updateSession } from './updateSession.ts';

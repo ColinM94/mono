@@ -1,7 +1,7 @@
-import { classes } from "utils/classes"
+import { classes } from "@mono/shared/utils"
 
 import styles from "./styles.module.scss"
-import type { Props } from "./types"
+import type { Props } from "./types.ts"
 
 export const Divider = (props: Props) => {
   const { direction = "horizontal", label, description, className } = props

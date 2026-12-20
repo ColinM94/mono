@@ -1,13 +1,13 @@
 import * as React from 'react';
 
 import { classes } from '@mono/shared/utils';
-import type { CharacterId } from 'types/general';
+import type { CharacterId } from 'types/general.ts';
 import backgroundImage1 from 'assets/images/mainMenu/buttonBackground1.webp';
 import backgroundImage2 from 'assets/images/mainMenu/buttonBackground2.webp';
 import backgroundImage3 from 'assets/images/mainMenu/buttonBackground3.webp';
 import backgroundImage4 from 'assets/images/mainMenu/buttonBackground4.webp';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 const backgroundImages: Record<number, string> = {

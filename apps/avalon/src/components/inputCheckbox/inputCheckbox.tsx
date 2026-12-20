@@ -4,7 +4,7 @@ import { classes } from '@mono/shared/utils';
 import { Heading } from 'components/heading/heading.tsx';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const InputCheckbox = (props: Props) => {
   const { value, setValue, heading, headingSubtitle, className } = props;

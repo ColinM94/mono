@@ -24,6 +24,8 @@ catalog:
   babel-plugin-react-compiler: ^1.0.0
   globals: ^17.9.0
   '@rolldown/plugin-babel': ^0.2.3
+  oxlint: ^1.77.0
+  oxfmt: ^0.64.0
 
 minimumReleaseAgeExclude:
   - vite@8.2.1

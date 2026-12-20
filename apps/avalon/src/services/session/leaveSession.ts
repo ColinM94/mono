@@ -1,11 +1,11 @@
 import { navigate } from 'wouter/use-browser-location';
 
-import { deleteDocument, deleteDocumentField, updateDocument } from '@mono/firebase/firestore.ts';
+import { deleteDocument, deleteDocumentField, updateDocument } from '@mono/firebase/firestore';
 
-import type { User } from 'types/user';
-import type { GameSession } from 'types/gameSession';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
+import type { User } from 'types/user.ts';
+import type { GameSession } from 'types/gameSession.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 
 export const leaveSession = async () => {
   const { showToast } = useAppStore.getState();

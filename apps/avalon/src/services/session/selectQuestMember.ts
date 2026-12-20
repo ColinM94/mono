@@ -1,4 +1,4 @@
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { updateSession } from './updateSession.ts';
 
 export const selectQuestMember = (playerId: string) => {

@@ -5,7 +5,7 @@ import { characterNames } from 'constants/characters.ts';
 import { CharacterModal } from 'components/characterModal/characterModal.tsx';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const CharacterCard = (props: Props) => {
   const {

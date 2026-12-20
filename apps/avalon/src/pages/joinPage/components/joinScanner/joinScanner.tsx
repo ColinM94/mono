@@ -4,7 +4,7 @@ import { classes } from '@mono/shared/utils';
 import { Modal } from 'components/modal/modal.tsx';
 import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const JoinScanner = (props: Props) => {

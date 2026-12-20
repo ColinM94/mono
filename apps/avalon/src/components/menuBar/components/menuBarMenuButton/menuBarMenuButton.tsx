@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button } from 'components/button/button.tsx';
 import { Modal } from 'components/modal/modal.tsx';
 import { characters } from 'constants/characters.ts';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { leaveSession } from 'services/session/leaveSession.ts';
 
 import styles from './styles.module.scss';

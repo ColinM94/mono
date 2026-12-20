@@ -39,6 +39,5 @@
     "vite": "catalog:",
     "vite-plugin-pwa": "^1.3.0",
     "@mono/shared": "workspace:*"
-  },
-  "packageManager": "pnpm@11.5.1"
+  }
 }

@@ -1,7 +1,7 @@
-import { updateDocument } from '@mono/firebase/firestore.ts';
+import { updateDocument } from '@mono/firebase/firestore';
 
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import type { GameSession } from 'types/gameSession';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import type { GameSession } from 'types/gameSession.ts';
 
 interface Props {
   playerId: string;

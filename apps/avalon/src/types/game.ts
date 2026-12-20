@@ -1,4 +1,4 @@
-import type { GameSession, Player } from "./gameSession";
+import type { GameSession, Player } from "./gameSession.ts";
 
 export type GameState = {
   session: GameSession;

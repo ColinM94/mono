@@ -1,6 +1,6 @@
 import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { MainLayout } from 'layouts/mainLayout/mainLayout.tsx';
-import { Players } from 'components/players/players.ts';
+import { Players } from 'components/players/players.tsx';
 
 import { GameSetup } from './components/gameSetup/gameSetup.tsx';
 import { GameLobby } from './components/gameLobby/gameLobby.tsx';

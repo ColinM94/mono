@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { classes } from '@mono/shared/utils';
 import { faRotate } from '@fortawesome/free-solid-svg-icons';
 
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { RevealCardFrame } from 'components/game/components/gameReveal/components/revealCard/components/revealCardFrame.tsx';
 import { characters } from 'constants/characters.ts';
 

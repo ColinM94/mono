@@ -1,9 +1,9 @@
-import { classes } from 'utils/classes';
+import { classes } from '@mono/shared/utils';
 
 import { Header } from './components/header/header.tsx';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const MainLayout = (props: Props) => {
   const { showHeader, showBackButton, heading, children, className } = props;

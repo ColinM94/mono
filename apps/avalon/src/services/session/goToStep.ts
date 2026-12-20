@@ -1,7 +1,7 @@
 import { updatePlayer } from 'services/session/updatePlayer.ts';
 import { updateSession } from 'services/session/updateSession.ts';
 import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
-import type { GameSession, Player } from 'types/gameSession';
+import type { GameSession, Player } from 'types/gameSession.ts';
 
 interface Props {
   step: GameSession['step'];

@@ -1,11 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { deleteDocumentField } from '@mono/firebase/firestore.ts';
+import { deleteDocumentField } from '@mono/firebase/firestore';
 
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { classes } from '@mono/shared/utils';
-import type { GameSession } from 'types/gameSession';
+import type { GameSession } from 'types/gameSession.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const PlayerCard = (props: Props) => {

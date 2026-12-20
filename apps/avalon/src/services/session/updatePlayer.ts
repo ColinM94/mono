@@ -1,9 +1,9 @@
-import { updateDocument } from '@mono/firebase/firestore.ts';
+import { updateDocument } from '@mono/firebase/firestore';
 
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import type { Player, GameSession } from 'types/gameSession';
-import type { User } from 'types/user';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import type { Player, GameSession } from 'types/gameSession.ts';
+import type { User } from 'types/user.ts';
 
 export const updatePlayer = async (userId: string, update: Partial<Player>) => {
   const { sessionId, players } = useSessionStore.getState();

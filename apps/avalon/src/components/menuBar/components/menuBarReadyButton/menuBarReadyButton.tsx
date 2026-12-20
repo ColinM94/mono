@@ -8,7 +8,7 @@ import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 import { updateMyPlayer } from 'services/session/updateMyPlayer.ts';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const MenuBarReadyButton = (props: Props) => {
   const { canReady, onReady, canContinue, onContinue, showContinue, showReady } = props;

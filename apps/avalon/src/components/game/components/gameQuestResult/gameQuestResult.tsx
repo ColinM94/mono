@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { classes } from '@mono/shared/utils';
 
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { Divider } from 'components/divider/divider.tsx';
 import { MenuBar } from 'components/menuBar/menuBar.tsx';
 import {
@@ -10,7 +10,7 @@ import {
   questResultReady,
 } from 'services/session/logic.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const GameQuestResult = (props: Props) => {

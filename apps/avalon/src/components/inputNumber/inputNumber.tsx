@@ -1,7 +1,7 @@
-import type { Props } from "./types"
+import type { Props } from "./types.ts"
 import styles from "./styles.module.scss"
 
-import { classes } from "utils/classes"
+import { classes } from "@mono/shared/utils"
 
 export const InputNumber = (props: Props) => {
   const { value, setValue, className } = props

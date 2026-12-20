@@ -1,6 +1,6 @@
 import { MenuBar } from 'components/menuBar/menuBar.tsx';
 import * as React from 'react';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import {
   revealCanContinue,
   revealCanReady,

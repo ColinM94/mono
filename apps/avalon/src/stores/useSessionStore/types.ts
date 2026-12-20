@@ -1,5 +1,5 @@
-import type { GameSession, Player, Quest } from 'types/gameSession';
-import type { CharacterId } from 'types/general';
+import type { GameSession, Player, Quest } from 'types/gameSession.ts';
+import type { CharacterId } from 'types/general.ts';
 
 export type State = {
   // session: GameSession;

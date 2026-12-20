@@ -2,11 +2,11 @@ import * as React from 'react';
 import { classes } from '@mono/shared/utils';
 
 import { characters } from 'constants/characters.ts';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const SetupModule = (props: Props) => {
   const { characterId, selected, onSelect } = props;

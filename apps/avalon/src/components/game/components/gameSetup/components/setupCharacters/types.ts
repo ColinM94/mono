@@ -1,5 +1,5 @@
 import type { ClassName } from '@mono/shared/types';
-import type { CharacterId } from 'types/general';
+import type { CharacterId } from 'types/general.ts';
 
 export interface Props {
   heading: string;

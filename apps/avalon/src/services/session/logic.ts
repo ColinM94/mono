@@ -1,11 +1,12 @@
-import { updateDocument } from '@mono/firebase/firestore.ts';
+import { updateDocument } from '@mono/firebase/firestore';
 import type { ApiResponse } from '@mono/shared/types';
+import { shuffleArray } from '@mono/shared/utils';
 
-import type { GameSession, Player } from 'types/gameSession';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import type { GameSession, Player } from 'types/gameSession.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { characters, maxCharacters, maxSpecialCharacters } from 'constants/characters.ts';
 import { numPlayersByQuest } from 'constants/general.ts';
-import type { CharacterId } from 'types/general';
+import type { CharacterId } from 'types/general.ts';
 
 import { updateActiveQuest } from './updateActiveQuest.ts';
 import { updatePlayer } from './updatePlayer.ts';

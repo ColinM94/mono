@@ -1,10 +1,10 @@
 import * as React from 'react';
 
 import { classes } from '@mono/shared/utils';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { Modal } from 'components/modal/modal.tsx';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const QuestsStatus = ({ className }: Props) => {

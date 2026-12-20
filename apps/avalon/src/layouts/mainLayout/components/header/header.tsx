@@ -4,8 +4,8 @@ import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { Button } from 'components/button/button.tsx';
 import { leaveSession } from 'services/session/leaveSession.ts';
 
-import type { Props } from './types';
-import styles from './styles.module.scss';
+import type { Props } from './types.ts';
+import styles from './styles.module.css';
 
 export const Header = (props: Props) => {
   const { headingTitle, showBackButton } = props;

@@ -2,8 +2,8 @@ import * as React from 'react';
 import { useLocation, useParams } from 'wouter';
 
 import { LoadingOverlay } from 'components/loadingOverlay/loadingOverlay.tsx';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { joinSession } from 'services/session/joinSession.ts';
 
 import { PlayProtected } from './playProtected/playProtected.tsx';

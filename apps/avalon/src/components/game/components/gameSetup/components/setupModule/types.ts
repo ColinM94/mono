@@ -1,4 +1,4 @@
-import type { CharacterId } from "types/general";
+import type { CharacterId } from "types/general.ts";
 
 export interface Props {
   characterId: CharacterId;

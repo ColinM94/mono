@@ -2,12 +2,12 @@ import { Divider } from 'components/divider/divider.tsx';
 import { LoadingOverlay } from 'components/loadingOverlay/loadingOverlay.tsx';
 import { MenuBar } from 'components/menuBar/menuBar.tsx';
 import { PlayerCard } from 'components/playerCard/playerCard.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { classes } from '@mono/shared/utils';
 import { selectQuestMember } from 'services/session/selectQuestMember.ts';
 import { memberSelectCanContinue, memberSelectContinue } from 'services/session/logic.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const GameMemberSelect = (props: Props) => {

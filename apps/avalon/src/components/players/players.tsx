@@ -4,7 +4,7 @@ import { PlayerCard } from 'components/playerCard/playerCard.tsx';
 import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { Divider } from 'components/divider/divider.tsx';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const Players = (props: Props) => {

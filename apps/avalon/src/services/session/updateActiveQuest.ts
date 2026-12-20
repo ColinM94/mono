@@ -1,6 +1,6 @@
-import { updateDocument } from '@mono/firebase/firestore.ts';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import type { Quest } from 'types/gameSession';
+import { updateDocument } from '@mono/firebase/firestore';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import type { Quest } from 'types/gameSession.ts';
 
 export const updateActiveQuest = async (update: Partial<Quest>) => {
   const { sessionId, activeQuest, quests } = useSessionStore.getState();

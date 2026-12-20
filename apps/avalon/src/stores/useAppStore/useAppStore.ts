@@ -1,9 +1,9 @@
 import { userDefault } from 'constants/defaults.ts';
 
-import { createStore } from '@mono/zustand';
+import { createStore } from '@mono/zustand/utils';
 
-import type { Toast } from 'types/toast';
-import type { User } from 'types/user';
+import type { Toast } from 'types/toast.ts';
+import type { User } from 'types/user.ts';
 
 export type State = {
   user: User;

@@ -6,7 +6,7 @@ import { MenuBarMenuButton } from 'components/menuBar/components/menuBarMenuButt
 import { isDev } from 'constants/general.ts';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const MenuBar = (props: Props) => {
   const { showContinue, showReady, canContinue, canReady, onContinue, onReady, className } = props;

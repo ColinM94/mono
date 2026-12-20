@@ -3,3 +3,7 @@ dist
 build
 .firebase
 .env
+.DS_Store
+*.log
+*.tsbuildinfo
+dev-dist

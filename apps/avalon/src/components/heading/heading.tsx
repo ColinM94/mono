@@ -1,7 +1,7 @@
 import { classes } from '@mono/shared/utils';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const Heading = (props: Props) => {
   const { headingTitle, headingSubtitle, rightText, className } = props;

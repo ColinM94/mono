@@ -1,11 +1,11 @@
 import { classes } from '@mono/shared/utils';
 import { Heading } from 'components/heading/heading.tsx';
 import { CharacterCard } from 'components/characterCard/characterCard.tsx';
-import type { CharacterId } from 'types/general';
+import type { CharacterId } from 'types/general.ts';
 import { characters } from 'constants/characters.ts';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const SetupCharacters = (props: Props) => {
   const {

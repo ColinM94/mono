@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { playerDefault } from 'constants/defaults.ts';
 
-import type { Actions, State } from './types';
+import type { Actions, State } from './types.ts';
 
 const initialState: State = {
   sessionId: '',

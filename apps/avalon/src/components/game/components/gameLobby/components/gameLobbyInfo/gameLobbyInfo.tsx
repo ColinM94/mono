@@ -1,12 +1,12 @@
 import { QRCode } from 'react-qrcode-logo';
 
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 import { baseUrl } from 'constants/general.ts';
 import { classes } from '@mono/shared/utils';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import { Button } from 'components/button/button.tsx';
 
 export const GameLobbyInfo = ({ className }: Props) => {

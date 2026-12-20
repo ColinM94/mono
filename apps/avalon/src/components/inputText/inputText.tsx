@@ -1,6 +1,6 @@
-import { classes } from "utils/classes";
+import { classes } from "@mono/shared/utils";
 
-import type { Props } from "./types";
+import type { Props } from "./types.ts";
 import styles from "./styles.module.scss";
 
 export const InputText = (props: Props) => {

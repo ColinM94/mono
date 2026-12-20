@@ -1,5 +1,5 @@
-import type { Toast } from "types/toast"
-import type { User } from "types/user"
+import type { Toast } from "types/toast.ts"
+import type { User } from "types/user.ts"
 
 export type State = {
   user: User

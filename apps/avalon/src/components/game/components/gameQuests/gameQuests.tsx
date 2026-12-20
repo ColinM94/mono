@@ -1,7 +1,7 @@
 import { classes } from '@mono/shared/utils';
 
 import { LoadingOverlay } from 'components/loadingOverlay/loadingOverlay.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 
 import { QuestsStatus } from './components/questsStatus/questsStatus.tsx';
 import styles from './styles.module.scss';

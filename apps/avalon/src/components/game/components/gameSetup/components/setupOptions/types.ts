@@ -1,4 +1,4 @@
-import type { GameSession } from "types/gameSession"
+import type { GameSession } from "types/gameSession.ts"
 
 export interface Props {
   session: GameSession

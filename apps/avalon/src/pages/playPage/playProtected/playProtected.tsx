@@ -1,11 +1,11 @@
 import * as React from 'react';
 import { useLocation } from 'wouter';
-import { getDocumentSnapshot } from '@mono/firebase/firestore.ts';
+import { getDocumentSnapshot } from '@mono/firebase/firestore';
 
-import { Game } from 'components/game/game.ts';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import type { GameSession } from 'types/gameSession';
+import { Game } from 'components/game/game.tsx';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import type { GameSession } from 'types/gameSession.ts';
 
 export const PlayProtected = () => {
   const [, navigate] = useLocation();

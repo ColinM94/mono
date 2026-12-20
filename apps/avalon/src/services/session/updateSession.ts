@@ -1,7 +1,7 @@
-import { updateDocument } from '@mono/firebase/firestore.ts';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import type { GameSession } from 'types/gameSession';
+import { updateDocument } from '@mono/firebase/firestore';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import type { GameSession } from 'types/gameSession.ts';
 
 export const updateSession = async (update: Partial<GameSession>, idOverride?: string) => {
   const { sessionId } = useSessionStore.getState();

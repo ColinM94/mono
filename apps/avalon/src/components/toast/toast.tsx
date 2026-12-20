@@ -3,7 +3,7 @@ import * as React from 'react';
 import { classes } from '@mono/shared/utils';
 import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const Toast = ({ className }: Props) => {

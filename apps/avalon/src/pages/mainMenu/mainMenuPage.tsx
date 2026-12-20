@@ -1,9 +1,9 @@
 import { useLocation } from 'wouter';
-import { setDocument } from '@mono/firebase/firestore.ts';
+import { setDocument } from '@mono/firebase/firestore';
 
 import { MainLayout } from 'layouts/mainLayout/mainLayout.tsx';
 import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
-import type { GameSession } from 'types/gameSession';
+import type { GameSession } from 'types/gameSession.ts';
 import { generateLobbyCode } from 'utils/generateLobbyCode.ts';
 import { sessionDefault } from 'constants/defaults.ts';
 

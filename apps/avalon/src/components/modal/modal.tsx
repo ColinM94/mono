@@ -2,7 +2,7 @@ import { classes } from '@mono/shared/utils';
 
 import { Button } from 'components/button/button.tsx';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const Modal = (props: Props) => {

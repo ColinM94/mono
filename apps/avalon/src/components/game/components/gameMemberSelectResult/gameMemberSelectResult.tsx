@@ -2,11 +2,11 @@ import * as React from 'react';
 import { classes } from '@mono/shared/utils';
 
 import { MenuBar } from 'components/menuBar/menuBar.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { Divider } from 'components/divider/divider.tsx';
 import { memberSelectResultContinue } from 'services/session/logic.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const GameMemberSelectResult = (props: Props) => {

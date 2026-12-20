@@ -1,4 +1,4 @@
-import type { CharacterId } from "./general";
+import type { CharacterId } from "./general.ts";
 
 export interface Character {
   id: CharacterId;

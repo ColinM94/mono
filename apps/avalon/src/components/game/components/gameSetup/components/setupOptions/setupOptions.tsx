@@ -3,7 +3,7 @@ import { classes } from '@mono/shared/utils';
 import { Heading } from 'components/heading/heading.tsx';
 
 import styles from './styles.module.scss';
-import type { Props } from './types';
+import type { Props } from './types.ts';
 
 export const SetupOptions = (props: Props) => {
   const { session, updateSession } = props;

@@ -1,6 +1,6 @@
 import { generateUniqueId } from '@mono/shared/utils';
-import type { GameSession, Player } from 'types/gameSession';
-import type { User } from 'types/user';
+import type { GameSession, Player } from 'types/gameSession.ts';
+import type { User } from 'types/user.ts';
 
 const memberSelectVotesDefault = { 0: {}, 1: {}, 2: {}, 3: {}, 4: {} };
 

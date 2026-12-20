@@ -2,7 +2,7 @@ import { classes } from '@mono/shared/utils';
 import { Button } from 'components/button/button.tsx';
 import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const ReadyButton = (props: Props) => {

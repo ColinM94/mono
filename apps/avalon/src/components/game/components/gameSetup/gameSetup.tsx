@@ -1,6 +1,6 @@
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
-import type { CharacterId } from 'types/general';
-import { useAppStore } from 'stores/useAppStore/useAppStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
+import type { CharacterId } from 'types/general.ts';
+import { useAppStore } from 'stores/useAppStore/useAppStore.ts';
 import { updateSession } from 'services/session/updateSession.ts';
 import { characters, maxSpecialCharacters } from 'constants/characters.ts';
 import { setupCanContinue, setupContinue } from 'services/session/logic.ts';

@@ -3,7 +3,7 @@ import { classes } from '@mono/shared/utils';
 import { Divider } from 'components/divider/divider.tsx';
 import { MenuBar } from 'components/menuBar/menuBar.tsx';
 import { Players } from 'components/players/players.tsx';
-import { useSessionStore } from 'stores/useSessionStore/useSessionStore.tsx';
+import { useSessionStore } from 'stores/useSessionStore/useSessionStore.ts';
 import { voteToApproveMember } from 'services/session/voteToApproveMember.ts';
 import {
   memberSelectVoteCanContinue,
@@ -11,7 +11,7 @@ import {
   memberSelectVoteContinue,
 } from 'services/session/logic.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const GameMemberSelectVote = (props: Props) => {

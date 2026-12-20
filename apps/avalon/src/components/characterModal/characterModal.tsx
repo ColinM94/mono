@@ -3,7 +3,7 @@ import { Heading } from 'components/heading/heading.tsx';
 import { CharacterCard } from 'components/characterCard/characterCard.tsx';
 import { characters } from 'constants/characters.ts';
 
-import type { Props } from './types';
+import type { Props } from './types.ts';
 import styles from './styles.module.scss';
 
 export const CharacterModal = (props: Props) => {
