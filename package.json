@@ -3,7 +3,6 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "atlas:": "pnpm --filter atlas",
     "avalon:": "pnpm --filter avalon",
     "bullet-journal:": "pnpm --filter bullet-journal",
     "drunk:": "pnpm --filter drunk",
@@ -11,14 +10,21 @@
     "ui:": "pnpm --filter @mono/ui",
     "firebase:": "pnpm --filter firebase",
     "build": "pnpm -r build",
-    "lint": "oxlint --fix"
+    "typecheck": "pnpm -r --no-bail exec tsc --noEmit",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "devDependencies": {
     "@rolldown/plugin-babel": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "firebase-tools": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-bundle-analyzer": "^1.3.9"
-  }
+  },
+  "packageManager": "pnpm@11.20.0"
 }

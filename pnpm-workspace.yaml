@@ -6,6 +6,7 @@ allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
   protobufjs: true
+  re2: false
   unrs-resolver: true
 
 catalog:
@@ -26,6 +27,8 @@ catalog:
   '@rolldown/plugin-babel': ^0.2.3
   oxlint: ^1.77.0
   oxfmt: ^0.64.0
+  vite-plugin-pwa: ^2.0.0
+  firebase-tools: ^15.19.1
 
 minimumReleaseAgeExclude:
   - vite@8.2.1

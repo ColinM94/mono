@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "build": "tsc -b && vite build",
     "lint": "oxlint --fix",
-    "deploy-hosting": "pnpm build && pnpm exec firebase deploy"
+    "deploy": "pnpm build && pnpm exec firebase deploy"
   },
   "dependencies": {
     "@mono/firebase": "workspace:*",

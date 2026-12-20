@@ -9,5 +9,8 @@
     "./constants": "./src/constants/index.ts",
     "./types": "./src/types/index.ts",
     "./utils": "./src/utils/index.ts"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:"
   }
 }

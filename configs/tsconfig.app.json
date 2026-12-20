@@ -7,6 +7,7 @@
       "assets/*": ["${configDir}/src/assets/*"],
       "components/*": ["${configDir}/src/components/*"],
       "constants/*": ["${configDir}/src/constants/*"],
+      "hooks/*": ["${configDir}/src/hooks/*"],
       "layouts/*": ["${configDir}/src/layouts/*"],
       "pages/*": ["${configDir}/src/pages/*"],
       "stores/*": ["${configDir}/src/stores/*"],

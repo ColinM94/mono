@@ -28,6 +28,6 @@
     "babel-plugin-react-compiler": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "catalog:"
   }
 }

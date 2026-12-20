@@ -86,9 +86,7 @@ export const Table = <T extends { id: string }>(props: Props<T>) => {
             <div
               key={column.key}
               className={styles.column}
-              style={{
-                '--column-width': `${width}px`,
-              }}
+              style={{ '--column-width': `${width}px` } as React.CSSProperties}
             >
               <div className={styles.headerCell}>
                 {column.icon && <Icon name={column.icon} className={styles.icon} />}

@@ -1,3 +1,5 @@
+import type * as React from 'react';
+
 export type ApiResponseOk<T> = {
   ok: true;
   data: T;
