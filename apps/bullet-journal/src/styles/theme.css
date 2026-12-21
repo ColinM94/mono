@@ -2,20 +2,29 @@
   color-scheme: dark;
 
   /* Spacing */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 32px;
-  --roundness: 6px;
+  --space-xsmall: 4px;
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 32px;
 
-  /* Colours */
+  /* Shape */
+  --radius: 6px;
+
+  /* Surfaces */
   --color-background: #121212;
   --color-surface: #1e1e1e;
-  --color-outline: #333;
-  --color-text-primary: rgb(255 255 255 / 90%);
-  --color-text-secondary: rgb(255 255 255 / 70%);
-  --color-text-tertiary: rgb(255 255 255 / 45%);
-  --color-accent: #e8c26a;
-  --color-on-accent: #121212;
+  --color-border: #333;
+
+  /* Text */
+  --color-text: rgb(255 255 255 / 90%);
+  --color-text-muted: rgb(255 255 255 / 70%);
+  --color-text-subtle: rgb(255 255 255 / 45%);
+
+  /* Brand and status (text on an accent fill uses --color-background) */
+  --color-accent: #e8c06a;
   --color-danger: #ef6b6b;
+
+  /* Dot grid, like bullet journal paper */
+  --grid-dot-color: rgb(255 255 255 / 9%);
+  --grid-size: 20px;
 }

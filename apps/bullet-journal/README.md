@@ -4,7 +4,7 @@ A personal bullet journal PWA: rapid logging of tasks (•), events (○) and no
 
 ## Setup
 
-1. Create a Firebase project, enable **Authentication → Google** and **Firestore**, and add a web app.
+1. Create a Firebase project, enable **Authentication → Email link (passwordless sign-in)** and **Firestore**, and add a web app.
 2. Copy `.env.example` to `.env` and fill in the web app config.
 3. `pnpm install`
 4. `pnpm dev`
