@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bullet-journal",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "apps/bullet-journal", "dev", "--port", "5179", "--strictPort"],
+      "port": 5179
+    }
+  ]
+}

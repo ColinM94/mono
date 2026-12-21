@@ -6,7 +6,10 @@ import { handleApiResponseError } from '@mono/shared/utils';
 
 export const sendSignInLinkToEmail = async (email: string): Promise<ApiResponse<void>> => {
   try {
-    await send(getAuth(), email, { url: window.location.href, handleCodeInApp: true });
+    await send(getAuth(), email, {
+      url: `${window.location.origin}${window.location.pathname}`,
+      handleCodeInApp: true,
+    });
     window.localStorage.setItem('emailForSignIn', email);
 
     return {

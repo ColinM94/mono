@@ -18,20 +18,18 @@ Formatting is oxfmt from the root config (single quotes, print width 100).
 
 - Vite and TS config extend the shared `configs/vite.config.ts` and `configs/tsconfig.app.json`, which define the path aliases (`components/...`, `services/...`, etc.). Env var types live in the root `global.d.ts`.
 - `src/main.tsx` — calls `initialiseFirebase` from `@mono/firebase` with the offline cache on
-- `src/app.tsx` — auth gate + wouter routes (`/day/:date`, everything else redirects to today)
+- `src/app.tsx` — auth gate: `LoginPage` when signed out, otherwise `HomePage` (empty for now)
 - `src/pages/<name>/`, `src/components/<name>/` — component + `styles.module.css`
-- `src/services/` — app-level data access (`entries.ts`, `auth.ts`), built on `@mono/firebase/firestore` and `@mono/firebase/auth`. Don't import `firebase/*` directly; add a helper to `packages/firebase` instead.
+- `src/services/` — app-level data and auth access (`auth.ts`), built on `@mono/firebase/firestore` and `@mono/firebase/auth`. Don't import `firebase/*` directly; add a helper to `packages/firebase` instead.
 - `src/stores/` — Zustand stores
-- `src/types/`, `src/constants/`, `src/utils/`
+- `src/constants/` (and `src/types/`, `src/utils/` when needed)
 
 ## Data
 
-- Firestore: `users/{uid}/entries/{entryId}` with `{ date: 'YYYY-MM-DD', type: 'task' | 'event' | 'note', text, status: 'open' | 'done' | 'migrated' | 'cancelled', loggedAt }`.
-- `@mono/firebase`'s `addDocument` omits `createdAt`/`updatedAt` from data, so ordering uses `loggedAt`.
-- `date` is the local day, never UTC (`utils/date.ts`).
-- Queries use equality filters only and sort on the client, so no composite indexes are needed. If you add one, add `firestore.indexes.json` too.
-- `firestore.rules` limits each user to their own `users/{uid}` subtree. Update it with any new collection.
-- Firestore's persistent local cache is on, so writes are not awaited in the UI: they apply locally at once and sync later.
+- No app data yet. When adding some: use top-level Firestore collections, not data nested under `users/{uid}`. Every document gets a `userId` (the owner's auth uid); the rules check it, and every query must filter `userId == uid` or Firestore rejects it.
+- `firestore.rules` denies everything until a collection has its own `match` block with the owner checks.
+- `@mono/firebase`'s `addDocument` omits `createdAt`/`updatedAt` from data, so store your own timestamp field for ordering.
+- Firestore's persistent local cache is on, so writes need not be awaited in the UI: they apply locally at once and sync later.
 
 ## Conventions
 
