@@ -12,15 +12,12 @@ Run from the monorepo root with the `bullet-journal:` alias (e.g. `pnpm bullet-j
 - `pnpm build` — type-check + production build (PWA service worker included)
 - `pnpm deploy` — build, then `firebase deploy` (hosting + Firestore rules)
 
-Formatting is oxfmt from the root config (single quotes, print width 100).
-
 ## Structure
 
-- Vite and TS config extend the shared `configs/vite.config.ts` and `configs/tsconfig.app.json`, which define the path aliases (`components/...`, `services/...`, etc.). Env var types live in the root `global.d.ts`.
 - `src/main.tsx` — calls `initialiseFirebase` from `@mono/firebase` with the offline cache on
 - `src/app.tsx` — auth gate: `LoginPage` when signed out, otherwise `HomePage` (empty for now)
 - `src/pages/<name>/`, `src/components/<name>/` — component + `styles.module.css`
-- `src/services/` — app-level data and auth access (`auth.ts`), built on `@mono/firebase/firestore` and `@mono/firebase/auth`. Don't import `firebase/*` directly; add a helper to `packages/firebase` instead.
+- `src/services/` — app-level data and auth access (`auth.ts`), built on `@mono/firebase/firestore` and `@mono/firebase/auth`.
 - `src/stores/` — Zustand stores
 - `src/constants/` (and `src/types/`, `src/utils/` when needed)
 
@@ -33,9 +30,7 @@ Formatting is oxfmt from the root config (single quotes, print width 100).
 
 ## Conventions
 
-- React via namespace: `React.useState`, never named imports from `'react'`.
-- JSX attributes end with `style`, then `className`. Combine class names with `classes()` from `@mono/shared/utils`.
-- Plain CSS Modules with native nesting (`&`), no flat descendant chains, no Sass. Theme values live in `src/styles/theme.css`.
+Shared conventions are in the root `CLAUDE.md`. Specific to this app:
+
 - `div`, `main`, `header`, `nav`, `form` and `section` are flex columns by default (`global.css`).
 - Type-only imports use the inline style `import { type Foo }`.
-- camelCase files and folders, PascalCase components and types. Descriptive names, no abbreviations.

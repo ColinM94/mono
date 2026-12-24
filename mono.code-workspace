@@ -20,6 +20,8 @@
       "**/*.code-search": true,
       "apps/avalon": true,
       "apps/drunk": true,
+      "apps/bullet-journal": true,
+      "apps/my-website": true,
     },
     "search.quickOpen.includeHistory": false,
     "editor.formatOnSave": true,

@@ -1,36 +1,26 @@
 import * as React from 'react';
-import { CircleNotchIcon, GearSixIcon } from '@phosphor-icons/react';
-import { classes } from '@mono/shared/utils';
+import { CircleNotchIcon } from '@phosphor-icons/react';
 
 import { AccessoryCard } from 'components/accessoryCard/accessoryCard.tsx';
 import { ErrorBanner } from 'components/errorBanner/errorBanner.tsx';
 import { GroupCard } from 'components/groupCard/groupCard.tsx';
+import { Header } from 'components/header/header.tsx';
 import { LightTile } from 'components/lightTile/lightTile.tsx';
-import { Toggle } from 'components/toggle/toggle.tsx';
-import { forgetBridge, getErrorMessage, updateResource } from 'services/bridge.ts';
-import { type Connection, useBridgeStore } from 'stores/bridgeStore.ts';
+import { forgetBridge, getErrorMessage } from 'services/bridge.ts';
+import { useBridgeStore } from 'stores/bridgeStore.ts';
 import {
   getAccessories,
-  getGroupedLight,
   getGroups,
-  getHome,
   getLightsWithoutRoom,
   getResourcesOfType,
 } from 'utils/resources.ts';
 
 import styles from './styles.module.css';
 
-const CONNECTION_LABELS: Record<Connection, string> = {
-  connecting: 'Connecting',
-  live: 'Live',
-  offline: 'Bridge offline',
-};
-
 export const HomePage = () => {
   const bridge = useBridgeStore((state) => state.bridge)!;
   const resources = useBridgeStore((state) => state.resources);
   const hasLoadedResources = useBridgeStore((state) => state.hasLoadedResources);
-  const connection = useBridgeStore((state) => state.connection);
   const [isSettingsOpen, setIsSettingsOpen] = React.useState(false);
 
   const handleForget = () => {
@@ -45,50 +35,17 @@ export const HomePage = () => {
   };
 
   const lights = getResourcesOfType(resources, 'light');
-  const lightsOn = lights.filter((light) => light.on.on).length;
-  const homeLights = getGroupedLight(resources, getHome(resources));
   const rooms = getGroups(resources, 'room');
   const zones = getGroups(resources, 'zone');
   const loneLights = getLightsWithoutRoom(resources);
   const accessories = getAccessories(resources);
 
-  let heading = 'All lights off';
-  if (lightsOn === lights.length && lights.length) heading = 'All lights on';
-  else if (lightsOn) heading = `${lightsOn} of ${lights.length} lights on`;
-
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.titles}>
-          <span className={styles.bridgeName}>
-            <span className={classes(styles.dot, styles[connection])} />
-            {bridge.name} · {CONNECTION_LABELS[connection]}
-          </span>
-          <h1 className={styles.heading}>{hasLoadedResources ? heading : 'Hearth'}</h1>
-        </div>
-
-        <div className={styles.actions}>
-          {homeLights && (
-            <label className={styles.allLights}>
-              <span>All</span>
-              <Toggle
-                checked={Boolean(homeLights.on?.on)}
-                label={`Turn all lights ${homeLights.on?.on ? 'off' : 'on'}`}
-                onChange={(on) => updateResource('grouped_light', homeLights.id, { on: { on } })}
-              />
-            </label>
-          )}
-          <button
-            type="button"
-            aria-label="Bridge settings"
-            aria-expanded={isSettingsOpen}
-            onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-            className={styles.iconButton}
-          >
-            <GearSixIcon />
-          </button>
-        </div>
-      </header>
+      <Header
+        isSettingsOpen={isSettingsOpen}
+        onSettingsToggle={() => setIsSettingsOpen(!isSettingsOpen)}
+      />
 
       {isSettingsOpen && (
         <div className={styles.settings}>

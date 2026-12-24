@@ -11,8 +11,6 @@ Run from the monorepo root with the `hearth:` alias (e.g. `pnpm hearth: dev`), o
 - `pnpm exec tsc --noEmit -p .` — type-check `src` and `server` (run after edits)
 - `pnpm lint` — `oxlint --fix` (root `oxlint.config.ts`)
 
-Formatting is oxfmt from the root config (single quotes, print width 100).
-
 ## How it talks to the bridge
 
 The browser cannot call the bridge itself (self-signed HTTPS, no CORS), so `server/huePlugin.ts`, a Vite plugin running in the dev and preview servers, serves `/bridge-api/*`:
@@ -34,9 +32,7 @@ Anyone who can reach the dev server can control the lights; that is the trade-of
 
 ## Conventions
 
-- React via namespace: `React.useState`, never named imports from `'react'`.
-- JSX attributes end with `style`, then `className`. Combine class names with `classes()` from `@mono/shared/utils`.
-- Plain CSS Modules with native nesting, no Sass. Theme values live in `src/styles/theme.css`.
+Shared conventions are in the root `CLAUDE.md`. Specific to this app:
+
 - `div`, `main`, `header`, `nav`, `form` and `section` are flex columns by default (`global.css`).
 - Icons come from `@phosphor-icons/react`.
-- camelCase files and folders, PascalCase components and types. Descriptive names, no abbreviations.
