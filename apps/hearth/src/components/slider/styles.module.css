@@ -53,6 +53,13 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &.dragging {
+      transition: none;
+    }
+  }
 }
 
 .bar {
@@ -111,12 +118,5 @@
 
   &:disabled {
     cursor: default;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slider,
-  .slider.dragging {
-    transition: none;
   }
 }

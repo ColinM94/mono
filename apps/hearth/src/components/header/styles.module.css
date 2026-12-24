@@ -4,8 +4,8 @@
   top: 0;
   z-index: 1;
   flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-medium);
   margin: 0 calc(var(--space-medium) * -1) calc(var(--space-large) * -1 + var(--space-medium));
@@ -13,10 +13,68 @@
   padding-block: var(--space-medium);
   padding-inline: var(--space-medium);
   background-color: var(--color-background);
+
+  /* Soft fade so cards scrolling under the header don't meet a hard edge. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: var(--space-medium);
+    background: linear-gradient(var(--color-background), transparent);
+    pointer-events: none;
+  }
+}
+
+.brand {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* A glowing orb, after the app icon. */
+.mark {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #ffe3a3 0%, #f5a742 55%, #d9672e 100%);
+  box-shadow:
+    0 0 18px rgb(245 167 66 / 45%),
+    0 0 48px rgb(217 103 46 / 25%),
+    inset 0 -3px 6px rgb(120 40 10 / 35%);
+  animation: glow 4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes glow {
+  50% {
+    box-shadow:
+      0 0 24px rgb(245 167 66 / 60%),
+      0 0 64px rgb(217 103 46 / 35%),
+      inset 0 -3px 6px rgb(120 40 10 / 35%);
+  }
 }
 
 .titles {
-  gap: var(--space-xsmall);
+  /* Name and greeting together fit the 40px of the action buttons, so the header keeps its height. */
+  gap: 2px;
+  min-width: 0;
+}
+
+.greeting {
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bridgeName {
@@ -44,9 +102,13 @@
 }
 
 .heading {
-  font-size: var(--font-size-heading);
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--color-text) 30%, #ffd98a);
+  background-clip: text;
+  color: transparent;
 }
 
 .actions {

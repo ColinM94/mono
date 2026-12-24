@@ -1,10 +1,11 @@
+import * as React from 'react';
 import { GearSixIcon } from '@phosphor-icons/react';
 import { classes } from '@mono/shared/utils';
 
 import { Toggle } from 'components/toggle/toggle.tsx';
 import { updateResource } from 'services/bridge.ts';
 import { type Connection, useBridgeStore } from 'stores/bridgeStore.ts';
-import { getGroupedLight, getHome, getResourcesOfType } from 'utils/resources.ts';
+import { getGroupedLight, getHome } from 'utils/resources.ts';
 
 import styles from './styles.module.css';
 
@@ -12,6 +13,20 @@ const CONNECTION_LABELS: Record<Connection, string> = {
   connecting: 'Connecting',
   live: 'Live',
   offline: 'Bridge offline',
+};
+
+const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+});
+
+const getGreeting = (date: Date) => {
+  const hour = date.getHours();
+  if (hour < 5) return 'Good night';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
 };
 
 interface Props {
@@ -24,25 +39,31 @@ export const Header = (props: Props) => {
 
   const bridge = useBridgeStore((state) => state.bridge)!;
   const resources = useBridgeStore((state) => state.resources);
-  const hasLoadedResources = useBridgeStore((state) => state.hasLoadedResources);
   const connection = useBridgeStore((state) => state.connection);
 
-  const lights = getResourcesOfType(resources, 'light');
-  const lightsOn = lights.filter((light) => light.on.on).length;
   const homeLights = getGroupedLight(resources, getHome(resources));
 
-  let heading = 'All lights off';
-  if (lightsOn === lights.length && lights.length) heading = 'All lights on';
-  else if (lightsOn) heading = `${lightsOn} of ${lights.length} lights on`;
+  // Re-render each minute so the greeting and date roll over on their own.
+  const [now, setNow] = React.useState(() => new Date());
+  React.useEffect(() => {
+    const interval = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <header className={styles.header}>
-      <div className={styles.titles}>
-        {/* <span className={styles.bridgeName}>
-          <span className={classes(styles.dot, styles[connection])} />
-          {bridge.name} · {CONNECTION_LABELS[connection]}
-        </span> */}
-        <h1 className={styles.heading}>{hasLoadedResources ? heading : 'Hearth'}</h1>
+      <div className={styles.brand}>
+        <span aria-hidden className={styles.mark} />
+        <div className={styles.titles}>
+          {/* <span className={styles.bridgeName}>
+            <span className={classes(styles.dot, styles[connection])} />
+            {bridge.name} · {CONNECTION_LABELS[connection]}
+          </span> */}
+          <h1 className={styles.heading}>Hearth</h1>
+          <span className={styles.greeting}>
+            {getGreeting(now)} · {DATE_FORMAT.format(now)}
+          </span>
+        </div>
       </div>
 
       <div className={styles.actions}>
