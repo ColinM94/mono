@@ -1,4 +1,4 @@
-import { GearSixIcon } from '@phosphor-icons/react';
+import { GearSixIcon, LightbulbIcon } from '@phosphor-icons/react';
 import { classes } from '@mono/shared/utils';
 
 import { Toggle } from 'components/toggle/toggle.tsx';
@@ -49,7 +49,9 @@ export const Header = (props: Props) => {
 
       <div className={styles.actions}>
         {homeLights && (
+          // The whole chip is the click target: a label passes its clicks to the switch inside.
           <label className={styles.allLights}>
+            <LightbulbIcon aria-hidden weight={homeLights.on?.on ? 'fill' : 'regular'} />
             <Toggle
               checked={Boolean(homeLights.on?.on)}
               label={`Turn all lights ${homeLights.on?.on ? 'off' : 'on'}`}

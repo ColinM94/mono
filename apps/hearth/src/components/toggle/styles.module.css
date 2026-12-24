@@ -1,6 +1,8 @@
 .toggle {
-  --knob-size: 22px;
+  --knob-size: 20px;
+  --knob-inset: 4px;
   --knob-stretch: 0px;
+  /* Width minus the knob and its inset on both sides. */
   --travel: 18px;
 
   position: relative;
@@ -9,7 +11,7 @@
   height: 28px;
   padding: 0;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background-color: var(--color-track);
   transition: background-color 260ms ease;
 
@@ -37,11 +39,12 @@
 
 .knob {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: var(--knob-inset);
+  left: var(--knob-inset);
   width: calc(var(--knob-size) + var(--knob-stretch));
   height: var(--knob-size);
-  border-radius: var(--radius-full);
+  /* The track's corners scaled to the knob (20px of 28px), so it reads as the same shape. */
+  border-radius: calc(var(--radius) * 20 / 28);
   background-color: white;
   box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
   transition:

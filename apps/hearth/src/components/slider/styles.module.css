@@ -26,7 +26,7 @@
   flex-shrink: 0;
   width: 100%;
   height: var(--height);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   transition:
     --ratio 320ms cubic-bezier(0.22, 1, 0.36, 1),
     --fill-color 320ms ease,
@@ -84,7 +84,8 @@
   width: var(--height);
   height: var(--height);
   border: 7px solid var(--thumb-color);
-  border-radius: 50%;
+  /* As tall as the track, so at either end it fills the track's corners. */
+  border-radius: var(--radius);
   background-color: white;
   box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
   transition: transform 160ms ease;

@@ -87,37 +87,46 @@
     align-items: center;
     gap: var(--space-small);
 
-    .allLights {
-      display: flex;
-      align-items: center;
+    /* Both controls share one look: 40px tall, on the surface colour with no border, with an icon in the same place. */
+    .allLights,
+    .iconButton {
+      flex-shrink: 0;
       height: 40px;
-      padding: 0 var(--space-small);
+      border: none;
       border-radius: var(--radius);
+      background-color: var(--color-surface);
+      color: var(--color-text-muted);
+      font-size: 20px;
       cursor: pointer;
-      transition: background-color 150ms ease;
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
 
       &:hover {
         background-color: var(--color-surface-raised);
+        color: var(--color-text);
+      }
+    }
+
+    /* A lightbulb beside the switch, so it says what it controls; it lights up with the lights. */
+    .allLights {
+      display: flex;
+      align-items: center;
+      gap: var(--space-small);
+      /* The switch sits 6px in from the top, bottom and right edges ((40 - 28) / 2). */
+      padding: 0 6px 0 var(--space-small);
+
+      &:has([aria-checked='true']) {
+        color: var(--color-accent);
       }
     }
 
     .iconButton {
       display: grid;
       place-items: center;
-      flex-shrink: 0;
       width: 40px;
-      height: 40px;
       padding: 0;
-      border: none;
-      border-radius: var(--radius);
-      background-color: transparent;
-      color: var(--color-text-muted);
-      font-size: 20px;
-      transition:
-        background-color 150ms ease,
-        color 150ms ease;
 
-      &:hover,
       &[aria-expanded='true'] {
         background-color: var(--color-surface-raised);
         color: var(--color-text);
