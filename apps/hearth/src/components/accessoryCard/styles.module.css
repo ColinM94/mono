@@ -1,6 +1,6 @@
 .card {
-  gap: 12px;
-  padding: var(--space-medium);
+  gap: var(--space-medium);
+  padding: var(--space-large);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface);
@@ -9,7 +9,7 @@
 .header {
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-medium);
 }
 
 .icon {
@@ -44,15 +44,15 @@
 .readings {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-small);
 }
 
 .reading {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px 3px 8px;
-  border-radius: 999px;
+  gap: var(--space-xsmall);
+  padding: var(--space-xsmall) var(--space-medium) var(--space-xsmall) var(--space-small);
+  border-radius: var(--radius-full);
   background-color: var(--color-track);
   color: var(--color-text-muted);
   font-size: var(--font-size-small);

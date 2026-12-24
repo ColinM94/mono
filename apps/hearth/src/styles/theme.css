@@ -4,11 +4,13 @@
   /* Spacing */
   --space-xsmall: 4px;
   --space-small: 8px;
-  --space-medium: 16px;
-  --space-large: 32px;
+  --space-medium: 12px;
+  --space-large: 16px;
+  --space-xlarge: 32px;
 
   /* Shape */
   --radius: 8px;
+  --radius-full: 999px;
 
   /* Type */
   --font-size-small: 13px;

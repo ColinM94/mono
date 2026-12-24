@@ -8,10 +8,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-medium);
-  margin: 0 calc(var(--space-medium) * -1) calc(var(--space-large) * -1 + var(--space-medium));
-  /* padding: max(var(--space-large), env(safe-area-inset-top)) var(--space-medium) var(--space-medium); */
-  padding-block: var(--space-medium);
-  padding-inline: var(--space-medium);
+  margin: 0 calc(var(--space-large) * -1) calc(var(--space-xlarge) * -1 + var(--space-large));
+  /* padding: max(var(--space-xlarge), env(safe-area-inset-top)) var(--space-large) var(--space-large); */
+  padding-block: var(--space-large);
+  padding-inline: var(--space-large);
   background-color: var(--color-background);
 
   /* Soft fade so cards scrolling under the header don't meet a hard edge. */
@@ -20,136 +20,108 @@
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    height: var(--space-medium);
+    height: var(--space-large);
     background: linear-gradient(var(--color-background), transparent);
     pointer-events: none;
   }
-}
 
-.brand {
-  flex-direction: row;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
+  .brand {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-medium);
+    min-width: 0;
 
-/* A glowing orb, after the app icon. */
-.mark {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 38%, #ffe3a3 0%, #f5a742 55%, #d9672e 100%);
-  box-shadow:
-    0 0 18px rgb(245 167 66 / 45%),
-    0 0 48px rgb(217 103 46 / 25%),
-    inset 0 -3px 6px rgb(120 40 10 / 35%);
-  animation: glow 4s ease-in-out infinite;
+    .titles {
+      /* Name and connection line together fit the 40px of the action buttons, so the header keeps its height. */
+      min-width: 0;
 
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
+      .heading {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 24px;
+        letter-spacing: -0.02em;
+        background: linear-gradient(100deg, var(--color-text) 30%, #ffd98a);
+        background-clip: text;
+        color: transparent;
+      }
 
-@keyframes glow {
-  50% {
-    box-shadow:
-      0 0 24px rgb(245 167 66 / 60%),
-      0 0 64px rgb(217 103 46 / 35%),
-      inset 0 -3px 6px rgb(120 40 10 / 35%);
-  }
-}
+      .connection {
+        display: flex;
+        /* The dot rests on the text's baseline, like the letters beside it. */
+        align-items: baseline;
+        gap: var(--space-xsmall);
+        min-width: 0;
+        color: var(--color-text-subtle);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 0.01em;
 
-.titles {
-  /* Name and greeting together fit the 40px of the action buttons, so the header keeps its height. */
-  gap: 2px;
-  min-width: 0;
-}
+        .connectionText {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
 
-.greeting {
-  color: var(--color-text-subtle);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 14px;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+        .dot {
+          flex-shrink: 0;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background-color: var(--color-warning);
 
-.bridgeName {
-  display: flex;
-  align-items: center;
-  gap: var(--space-small);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-}
+          &.live {
+            background-color: var(--color-success);
+          }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-warning);
-
-  &.live {
-    background-color: var(--color-success);
-    box-shadow: 0 0 8px var(--color-success);
+          &.offline {
+            background-color: var(--color-danger);
+          }
+        }
+      }
+    }
   }
 
-  &.offline {
-    background-color: var(--color-danger);
-  }
-}
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-small);
 
-.heading {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 24px;
-  letter-spacing: -0.02em;
-  background: linear-gradient(100deg, var(--color-text) 30%, #ffd98a);
-  background-clip: text;
-  color: transparent;
-}
+    .allLights {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 var(--space-small);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 150ms ease;
 
-.actions {
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-}
+      &:hover {
+        background-color: var(--color-surface-raised);
+      }
+    }
 
-.allLights {
-  display: flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 8px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background-color 150ms ease;
+    .iconButton {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius);
+      background-color: transparent;
+      color: var(--color-text-muted);
+      font-size: 20px;
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
 
-  &:hover {
-    background-color: var(--color-surface-raised);
-  }
-}
-
-.iconButton {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius);
-  background-color: transparent;
-  color: var(--color-text-muted);
-  font-size: 20px;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-
-  &:hover,
-  &[aria-expanded='true'] {
-    background-color: var(--color-surface-raised);
-    color: var(--color-text);
+      &:hover,
+      &[aria-expanded='true'] {
+        background-color: var(--color-surface-raised);
+        color: var(--color-text);
+      }
+    }
   }
 }

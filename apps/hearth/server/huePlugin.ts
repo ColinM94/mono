@@ -111,6 +111,10 @@ export const huePlugin = (options: { configFile?: string } = {}): Plugin => {
         path: `/clip/v2${url.pathname.slice('/clip'.length)}${url.search}`,
         headers: { 'hue-application-key': current.applicationKey },
         body,
+      }).catch((error: unknown) => {
+        // The bridge did not answer at all, so its event stream is likely dead too.
+        events.reportUnreachable();
+        throw error;
       });
 
       response.statusCode = forwarded.status;

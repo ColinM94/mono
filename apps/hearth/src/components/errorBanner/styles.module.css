@@ -3,17 +3,18 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-medium);
-  padding: 12px 12px 12px var(--space-medium);
+  gap: var(--space-large);
+  padding: var(--space-medium) var(--space-medium) var(--space-medium)
+    var(--space-large);
   border: 1px solid color-mix(in srgb, var(--color-danger) 40%, transparent);
   border-radius: var(--radius);
   background-color: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
 }
 
 .pairButton {
-  padding: 8px 16px;
+  padding: var(--space-small) var(--space-large);
   border: 1px solid color-mix(in srgb, var(--color-danger) 50%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: none;
   color: var(--color-danger);
   font-size: var(--font-size-small);

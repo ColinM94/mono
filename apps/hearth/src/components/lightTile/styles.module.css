@@ -1,6 +1,6 @@
 .tile {
-  gap: var(--space-medium);
-  padding: var(--space-medium);
+  gap: var(--space-large);
+  padding: var(--space-large);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface-raised);
@@ -14,7 +14,7 @@
 .header {
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-medium);
 }
 
 .swatch {

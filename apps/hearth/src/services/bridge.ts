@@ -133,7 +133,8 @@ export const listenToEvents = () => {
   source.addEventListener('bridge-offline', () =>
     useBridgeStore.setState({ connection: 'offline' }),
   );
-  source.addEventListener('error', () => useBridgeStore.setState({ connection: 'connecting' }));
+  // The browser lost this server; EventSource retries on its own and `open` brings it back to live.
+  source.addEventListener('error', () => useBridgeStore.setState({ connection: 'offline' }));
   source.addEventListener('message', (event: MessageEvent<string>) => {
     applyEvents(JSON.parse(event.data));
   });

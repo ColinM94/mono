@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { GearSixIcon } from '@phosphor-icons/react';
 import { classes } from '@mono/shared/utils';
 
@@ -12,21 +11,7 @@ import styles from './styles.module.css';
 const CONNECTION_LABELS: Record<Connection, string> = {
   connecting: 'Connecting',
   live: 'Live',
-  offline: 'Bridge offline',
-};
-
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-});
-
-const getGreeting = (date: Date) => {
-  const hour = date.getHours();
-  if (hour < 5) return 'Good night';
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  offline: 'Offline',
 };
 
 interface Props {
@@ -43,25 +28,21 @@ export const Header = (props: Props) => {
 
   const homeLights = getGroupedLight(resources, getHome(resources));
 
-  // Re-render each minute so the greeting and date roll over on their own.
-  const [now, setNow] = React.useState(() => new Date());
-  React.useEffect(() => {
-    const interval = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <header className={styles.header}>
       <div className={styles.brand}>
-        <span aria-hidden className={styles.mark} />
         <div className={styles.titles}>
-          {/* <span className={styles.bridgeName}>
-            <span className={classes(styles.dot, styles[connection])} />
-            {bridge.name} · {CONNECTION_LABELS[connection]}
-          </span> */}
           <h1 className={styles.heading}>Hearth</h1>
-          <span className={styles.greeting}>
-            {getGreeting(now)} · {DATE_FORMAT.format(now)}
+          <span
+            title={`${bridge.name} · ${CONNECTION_LABELS[connection]}`}
+            className={styles.connection}
+          >
+            <span className={styles.connectionText}>{bridge.name}</span>
+            <span
+              role="img"
+              aria-label={CONNECTION_LABELS[connection]}
+              className={classes(styles.dot, styles[connection])}
+            />
           </span>
         </div>
       </div>
@@ -76,6 +57,7 @@ export const Header = (props: Props) => {
             />
           </label>
         )}
+
         <button
           type="button"
           aria-label="Bridge settings"

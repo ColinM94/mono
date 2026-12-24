@@ -56,26 +56,32 @@ export const requestBridge = (
         path: options.path,
         headers,
         agent: bridgeAgent,
-        timeout: options.timeout ?? 10_000,
       },
       (incoming) => {
         const chunks: Buffer[] = [];
         incoming.on('data', (chunk: Buffer) => chunks.push(chunk));
         incoming.on('error', reject);
-        incoming.on('end', () =>
+        incoming.on('end', () => {
+          clearTimeout(deadline);
           resolve({
             status: incoming.statusCode ?? 502,
             headers: incoming.headers,
             body: Buffer.concat(chunks).toString('utf8'),
-          }),
-        );
+          });
+        });
       },
     );
 
-    outgoing.on('timeout', () =>
-      outgoing.destroy(new Error(`The bridge at ${host} did not respond`)),
+    // One deadline for the whole request. The socket's own `timeout` is an idle timer that restarts
+    // after the TCP connect, so a bridge that never finishes the TLS handshake took twice as long.
+    const deadline = setTimeout(
+      () => outgoing.destroy(new Error(`The bridge at ${host} did not respond`)),
+      options.timeout ?? 10_000,
     );
-    outgoing.on('error', reject);
+    outgoing.on('error', (error) => {
+      clearTimeout(deadline);
+      reject(error);
+    });
     outgoing.end(options.body);
   });
 

@@ -9,7 +9,7 @@
   height: 28px;
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background-color: var(--color-track);
   transition: background-color 260ms ease;
 
@@ -41,7 +41,7 @@
   left: 3px;
   width: calc(var(--knob-size) + var(--knob-stretch));
   height: var(--knob-size);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background-color: white;
   box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
   transition:

@@ -1,8 +1,8 @@
 .list {
   flex-direction: row;
   gap: var(--space-small);
-  margin-inline: calc(var(--space-medium) * -1);
-  padding: 2px var(--space-medium) var(--space-xsmall);
+  margin-inline: calc(var(--space-large) * -1);
+  padding: var(--space-xsmall) var(--space-large) var(--space-xsmall);
   overflow-x: auto;
   scrollbar-width: none;
 
@@ -19,9 +19,9 @@
   flex-shrink: 0;
   align-items: center;
   gap: var(--space-small);
-  padding: 6px 14px 6px 6px;
+  padding: var(--space-xsmall) var(--space-medium) var(--space-xsmall) var(--space-xsmall);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background-color: var(--color-surface-raised);
   transition:
     border-color 160ms ease,

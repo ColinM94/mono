@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { type BridgeSummary } from 'types/bridge.ts';
 import { type HueResource } from 'types/hue.ts';
 
-/** `offline` means this server is up but has lost the bridge. */
+/** `offline` means the bridge cannot be reached: this server has lost it, or the browser has lost this server. */
 export type Connection = 'connecting' | 'live' | 'offline';
 
 interface BridgeState {

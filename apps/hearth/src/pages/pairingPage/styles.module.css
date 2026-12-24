@@ -3,12 +3,12 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: var(--space-large) var(--space-medium);
+  padding: var(--space-xlarge) var(--space-large);
 }
 
 .panel {
   position: relative;
-  gap: var(--space-large);
+  gap: var(--space-xlarge);
   width: 100%;
   max-width: 420px;
 }
@@ -46,7 +46,7 @@
 
 .waiting {
   align-items: center;
-  gap: var(--space-medium);
+  gap: var(--space-large);
   text-align: center;
 }
 
@@ -71,7 +71,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-small);
-  padding: var(--space-medium);
+  padding: var(--space-large);
   border: 1px dashed var(--color-border);
   border-radius: var(--radius);
   color: var(--color-text-muted);
@@ -93,8 +93,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-medium);
-  padding: var(--space-medium);
+  gap: var(--space-large);
+  padding: var(--space-large);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface);
@@ -143,7 +143,7 @@
 .input {
   flex: 1;
   min-width: 0;
-  padding: 10px 14px;
+  padding: var(--space-small) var(--space-medium);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface);
@@ -156,7 +156,7 @@
 
 .primaryButton,
 .secondaryButton {
-  padding: 10px 18px;
+  padding: var(--space-small) var(--space-large);
   border: none;
   border-radius: var(--radius);
   font-weight: 600;
@@ -218,7 +218,7 @@
   align-self: stretch;
   height: 4px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background-color: var(--color-track);
 }
 
@@ -241,7 +241,7 @@
 
 .error {
   position: relative;
-  padding: 12px var(--space-medium);
+  padding: var(--space-medium) var(--space-large);
   border-radius: var(--radius);
   background-color: color-mix(in srgb, var(--color-danger) 14%, transparent);
   color: var(--color-danger);

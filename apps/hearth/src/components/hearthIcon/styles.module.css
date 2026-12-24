@@ -1,0 +1,16 @@
+.icon {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  /* Lines stay 2px however large the icon is drawn. */
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .flame {
+    stroke: #f5a742;
+  }
+}
