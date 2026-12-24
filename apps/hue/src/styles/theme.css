@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+
+  /* Spacing */
+  --space-xsmall: 4px;
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 32px;
+
+  /* Shape */
+  --radius-small: 10px;
+  --radius: 16px;
+  --radius-large: 22px;
+
+  /* Type */
+  --font-size-small: 13px;
+  --font-size-body: 15px;
+  --font-size-title: 17px;
+  --font-size-heading: 28px;
+
+  /* Surfaces */
+  --color-background: #0e0e10;
+  --color-surface: #18181b;
+  --color-surface-raised: #232327;
+  --color-border: rgb(255 255 255 / 8%);
+  --color-track: rgb(255 255 255 / 9%);
+
+  /* Text */
+  --color-text: rgb(255 255 255 / 92%);
+  --color-text-muted: rgb(255 255 255 / 62%);
+  --color-text-subtle: rgb(255 255 255 / 40%);
+
+  /* Accent and status (text on an accent fill uses --color-background) */
+  --color-accent: #f5b74a;
+  --color-danger: #ef6b6b;
+  --color-success: #6bd49a;
+  --color-warning: #f5b74a;
+}

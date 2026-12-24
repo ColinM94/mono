@@ -1,0 +1,33 @@
+.wheel {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, white, rgb(255 255 255 / 0%)),
+    conic-gradient(
+      hsl(0 100% 50%),
+      hsl(60 100% 50%),
+      hsl(120 100% 50%),
+      hsl(180 100% 50%),
+      hsl(240 100% 50%),
+      hsl(300 100% 50%),
+      hsl(360 100% 50%)
+    );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.marker {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 50%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

@@ -1,0 +1,106 @@
+.card {
+  position: relative;
+  gap: var(--space-medium);
+  padding: var(--space-medium);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      color-mix(in srgb, var(--glow-start) var(--glow-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      120% 140% at 100% 100%,
+      color-mix(in srgb, var(--glow-end) calc(var(--glow-strength) * 0.7), transparent),
+      transparent 70%
+    ),
+    var(--color-surface);
+  transition: border-color 200ms ease;
+
+  &.on {
+    border-color: color-mix(in srgb, var(--glow-start) 30%, var(--color-border));
+  }
+
+  &.expanded {
+    grid-column: 1 / -1;
+  }
+}
+
+.header {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+.title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-track);
+  color: var(--color-text-muted);
+  font-size: 22px;
+
+  .on & {
+    background-color: color-mix(in srgb, var(--glow-start) 85%, white);
+    color: rgb(0 0 0 / 60%);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.caret {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+  transition: transform 200ms ease;
+
+  .expanded & {
+    transform: rotate(180deg);
+  }
+}
+
+.details {
+  gap: var(--space-medium);
+  padding-top: var(--space-xsmall);
+}
+
+.lights {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
+  gap: 12px;
+}

@@ -1,0 +1,249 @@
+.page {
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-large) var(--space-medium);
+}
+
+.panel {
+  position: relative;
+  gap: var(--space-large);
+  width: 100%;
+  max-width: 420px;
+}
+
+.orb {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(245 183 74 / 28%),
+    rgb(217 103 46 / 8%) 45%,
+    transparent 70%
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(0.92);
+  }
+}
+
+.intro,
+.waiting {
+  position: relative;
+  gap: var(--space-small);
+}
+
+.waiting {
+  align-items: center;
+  gap: var(--space-medium);
+  text-align: center;
+}
+
+.heading {
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.text {
+  color: var(--color-text-muted);
+}
+
+.bridges {
+  position: relative;
+  gap: var(--space-small);
+}
+
+.searching,
+.notFound {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-medium);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.spinner {
+  font-size: 18px;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bridgeOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-medium);
+  padding: var(--space-medium);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  text-align: left;
+  font-size: 18px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+    background-color: var(--color-surface-raised);
+  }
+}
+
+.bridgeText {
+  display: flex;
+  flex-direction: column;
+}
+
+.bridgeName {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.bridgeHost {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.manual {
+  gap: var(--space-small);
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.manualRow {
+  flex-direction: row;
+  gap: var(--space-small);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+}
+
+.primaryButton,
+.secondaryButton {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+}
+
+.primaryButton {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.bridge {
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  margin-bottom: var(--space-small);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #f4f4f6, #c9c9cf);
+  box-shadow:
+    0 20px 40px rgb(0 0 0 / 45%),
+    inset 0 -4px 0 rgb(0 0 0 / 12%);
+}
+
+.linkButton {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fdfdfe, #dcdce2);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 20%),
+    0 0 0 0 rgb(245 183 74 / 70%);
+  animation: press 1.6s ease-out infinite;
+}
+
+@keyframes press {
+  0% {
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 20%),
+      0 0 0 0 rgb(245 183 74 / 70%);
+  }
+
+  100% {
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 20%),
+      0 0 0 26px rgb(245 183 74 / 0%);
+  }
+}
+
+.timer {
+  align-self: stretch;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--color-track);
+}
+
+.timerFill {
+  height: 100%;
+  background-color: var(--color-accent);
+  transform-origin: left;
+  animation: countdown 30s linear forwards;
+}
+
+@keyframes countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.error {
+  position: relative;
+  padding: 12px var(--space-medium);
+  border-radius: var(--radius-small);
+  background-color: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+}

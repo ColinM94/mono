@@ -13,6 +13,9 @@ body,
 
 body {
   background-color: var(--color-background);
+  background-image: radial-gradient(circle, var(--grid-dot-color) 1px, transparent 1.5px);
+  background-position: center top;
+  background-size: var(--grid-size) var(--grid-size);
   color: var(--color-text);
   font-family: system-ui, sans-serif;
   line-height: 1.5;

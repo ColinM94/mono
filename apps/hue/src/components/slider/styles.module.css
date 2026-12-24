@@ -1,0 +1,51 @@
+.slider {
+  --height: 30px;
+  /* Where the fill ends: under the centre of the handle. */
+  --fill-end: calc(var(--height) / 2 + (100% - var(--height)) * var(--ratio));
+
+  appearance: none;
+  width: 100%;
+  height: var(--height);
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--fill-color) 0 var(--fill-end),
+    var(--color-track) var(--fill-end)
+  );
+  cursor: pointer;
+  touch-action: pan-y;
+
+  &.customTrack {
+    background: var(--track);
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--height);
+    height: var(--height);
+    border: 7px solid var(--thumb-color);
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--height);
+    height: var(--height);
+    border: 7px solid var(--thumb-color);
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+  }
+
+  &::-moz-range-track {
+    background: transparent;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}

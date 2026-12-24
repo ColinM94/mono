@@ -1,0 +1,25 @@
+.controls {
+  align-items: center;
+  gap: var(--space-medium);
+  padding-top: var(--space-small);
+}
+
+.wheel {
+  max-width: 200px;
+}
+
+.temperature {
+  align-self: stretch;
+  gap: var(--space-small);
+}
+
+.labelRow {
+  flex-direction: row;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
