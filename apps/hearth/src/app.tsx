@@ -1,9 +1,17 @@
 import * as React from 'react';
 
-import { HomePage } from 'pages/homePage/homePage.tsx';
 import { PairingPage } from 'pages/pairingPage/pairingPage.tsx';
-import { loadStatus } from 'services/bridge.ts';
+import { listenToEvents, loadStatus } from 'services/bridge.ts';
 import { useBridgeStore } from 'stores/bridgeStore.ts';
+
+import { Router } from './router.tsx';
+
+/** Stays mounted across pages, so the live connection to the bridge is not dropped on navigation. */
+const PairedApp = () => {
+  React.useEffect(() => listenToEvents(), []);
+
+  return <Router />;
+};
 
 export const App = () => {
   const isInitialised = useBridgeStore((state) => state.isInitialised);
@@ -16,5 +24,5 @@ export const App = () => {
   if (!isInitialised) return null;
   if (!bridge) return <PairingPage />;
 
-  return <HomePage key={bridge.id} />;
+  return <PairedApp key={bridge.id} />;
 };

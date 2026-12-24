@@ -287,6 +287,9 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.2.8(react@19.2.8)
+      wouter:
+        specifier: 'catalog:'
+        version: 3.10.0(react@19.2.8)
       zustand:
         specifier: 'catalog:'
         version: 5.0.14(@types/react@19.2.18)(immer@11.1.15)(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))

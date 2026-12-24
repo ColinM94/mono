@@ -86,8 +86,7 @@
   }
 }
 
-.settings,
-.error {
+.settings {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -97,11 +96,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface);
-}
-
-.error {
-  border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
-  background-color: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
 }
 
 .settingsName {

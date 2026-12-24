@@ -1,0 +1,43 @@
+.banner {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-medium);
+  padding: 12px 12px 12px var(--space-medium);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 40%, transparent);
+  border-radius: var(--radius);
+  background-color: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
+}
+
+.pairButton {
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 50%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  }
+}
+
+.dismissButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 20px;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}

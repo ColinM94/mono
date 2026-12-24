@@ -1,9 +1,8 @@
-import * as React from 'react';
-import { CaretDownIcon } from '@phosphor-icons/react';
+import type * as React from 'react';
+import { CaretRightIcon } from '@phosphor-icons/react';
 import { classes } from '@mono/shared/utils';
+import { Link } from 'wouter';
 
-import { LightTile } from 'components/lightTile/lightTile.tsx';
-import { SceneList } from 'components/sceneList/sceneList.tsx';
 import { Slider } from 'components/slider/slider.tsx';
 import { Toggle } from 'components/toggle/toggle.tsx';
 import { updateResource } from 'services/bridge.ts';
@@ -11,12 +10,14 @@ import { useBridgeStore } from 'stores/bridgeStore.ts';
 import { type Group } from 'types/hue.ts';
 import { getLightRgb, type Rgb, toCss } from 'utils/color.ts';
 import { getGroupIcon } from 'utils/icons.ts';
-import { getGroupedLight, getGroupLights, getGroupScenes } from 'utils/resources.ts';
+import { getGroupedLight, getGroupLights, getGroupPath } from 'utils/resources.ts';
 
 import styles from './styles.module.css';
 
 interface Props {
   groupId: string;
+  /** On the room's own page the card is its header, so it is not a link. */
+  isPageHeader?: boolean;
 }
 
 const averageColor = (colors: Rgb[]): Rgb => {
@@ -27,11 +28,10 @@ const averageColor = (colors: Rgb[]): Rgb => {
   return sum.map((value) => value / colors.length) as Rgb;
 };
 
-/** A room or zone: switch and dim it as a whole, or open it for scenes and single lights. */
+/** A room or zone: switch and dim it as a whole, or open its page for scenes and single lights. */
 export const GroupCard = (props: Props) => {
-  const { groupId } = props;
+  const { groupId, isPageHeader } = props;
   const resources = useBridgeStore((state) => state.resources);
-  const [isExpanded, setIsExpanded] = React.useState(false);
 
   const group = resources[groupId] as Group | undefined;
   if (!group) return null;
@@ -57,6 +57,22 @@ export const GroupCard = (props: Props) => {
     else summary = `${lightsOn.length} of ${lights.length} on · ${Math.round(brightness)}%`;
   }
 
+  const titleContent = (
+    <>
+      <span className={styles.icon}>
+        <GroupIcon weight={isOn ? 'fill' : 'regular'} />
+      </span>
+      <span className={styles.text}>
+        {isPageHeader ? (
+          <h1 className={styles.name}>{name}</h1>
+        ) : (
+          <span className={styles.name}>{name}</span>
+        )}
+        <span className={styles.summary}>{summary}</span>
+      </span>
+    </>
+  );
+
   const setGroup = (patch: { on?: { on: boolean }; dimming?: { brightness: number } }) => {
     if (groupedLight) updateResource('grouped_light', groupedLight.id, patch);
   };
@@ -70,24 +86,17 @@ export const GroupCard = (props: Props) => {
           '--glow-strength': isOn ? `${Math.round(18 + brightness * 0.3)}%` : '0%',
         } as React.CSSProperties
       }
-      className={classes(styles.card, isOn && styles.on, isExpanded && styles.expanded)}
+      className={classes(styles.card, isOn && styles.on, isPageHeader && styles.pageHeader)}
     >
       <div className={styles.header}>
-        <button
-          type="button"
-          aria-expanded={isExpanded}
-          onClick={() => setIsExpanded(!isExpanded)}
-          className={styles.title}
-        >
-          <span className={styles.icon}>
-            <GroupIcon weight={isOn ? 'fill' : 'regular'} />
-          </span>
-          <span className={styles.text}>
-            <span className={styles.name}>{name}</span>
-            <span className={styles.summary}>{summary}</span>
-          </span>
-          <CaretDownIcon className={styles.caret} />
-        </button>
+        {isPageHeader ? (
+          <div className={styles.title}>{titleContent}</div>
+        ) : (
+          <Link href={getGroupPath(group)} className={styles.title}>
+            {titleContent}
+            <CaretRightIcon className={styles.caret} />
+          </Link>
+        )}
 
         <Toggle
           checked={isOn}
@@ -114,17 +123,6 @@ export const GroupCard = (props: Props) => {
             )
           }
         />
-      )}
-
-      {isExpanded && (
-        <div className={styles.details}>
-          <SceneList scenes={getGroupScenes(resources, group)} />
-          <div className={styles.lights}>
-            {lights.map((light) => (
-              <LightTile key={light.id} lightId={light.id} />
-            ))}
-          </div>
-        </div>
       )}
     </section>
   );

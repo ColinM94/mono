@@ -1,0 +1,67 @@
+.page {
+  gap: var(--space-large);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: max(var(--space-large), env(safe-area-inset-top)) var(--space-medium)
+    calc(var(--space-large) * 2);
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-small);
+  margin: calc(var(--space-small) * -1) 0 calc(var(--space-medium) * -1);
+  padding: var(--space-small) 14px var(--space-small) 10px;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+
+  &:hover {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+}
+
+.section {
+  gap: 12px;
+}
+
+.sectionHeading {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.message {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-small);
+  color: var(--color-text-muted);
+}
+
+.spinner {
+  font-size: 20px;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -50,22 +50,10 @@ export const Slider = (props: Props) => {
     window.addEventListener('pointerup', () => setDragValue(null), { once: true });
   };
 
+  // The native input stays on top, invisible, for pointer, touch and keyboard input. The bar and
+  // handle underneath are drawn from --ratio, which animates to new values (see the CSS).
   return (
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={step}
-      value={shownValue}
-      aria-label={label}
-      aria-valuetext={valueText}
-      disabled={disabled}
-      onPointerDown={startDrag}
-      onChange={(event) => {
-        const next = Number(event.target.value);
-        if (dragValue !== null) setDragValue(next);
-        onChange(next);
-      }}
+    <div
       style={
         {
           '--ratio': ratio,
@@ -74,7 +62,33 @@ export const Slider = (props: Props) => {
           '--track': track,
         } as React.CSSProperties
       }
-      className={classes(styles.slider, track && styles.customTrack, className)}
-    />
+      className={classes(
+        styles.slider,
+        track && styles.customTrack,
+        dragValue !== null && styles.dragging,
+        disabled && styles.disabled,
+        className,
+      )}
+    >
+      <span className={styles.bar} />
+      <span className={styles.thumb} />
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={shownValue}
+        aria-label={label}
+        aria-valuetext={valueText}
+        disabled={disabled}
+        onPointerDown={startDrag}
+        onChange={(event) => {
+          const next = Number(event.target.value);
+          if (dragValue !== null) setDragValue(next);
+          onChange(next);
+        }}
+        className={styles.input}
+      />
+    </div>
   );
 };

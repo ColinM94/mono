@@ -29,7 +29,8 @@ Anyone who can reach the dev server can control the lights; that is the trade-of
 - `src/stores/bridgeStore.ts` — Zustand: the paired bridge, connection state, and every CLIP resource by id. Events merge into it with `mergeDeep`.
 - `src/utils/resources.ts` — derive rooms, zones, lights of a group, scenes, sensors from the flat resource map. Components select `resources` and derive in render; never return new arrays from a store selector.
 - `src/utils/color.ts` — CIE xy, mirek and RGB conversions.
-- `src/pages/` (pairing, home) and `src/components/<name>/` — component + `styles.module.css`.
+- `src/router.tsx` — wouter routes: `/` (home) and `/rooms/:id`, `/zones/:id` (one group's page). `app.tsx` keeps the event stream open across routes.
+- `src/pages/` (pairing, home, group) and `src/components/<name>/` — component + `styles.module.css`.
 
 ## Conventions
 

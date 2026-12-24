@@ -9,15 +9,17 @@ import styles from './styles.module.css';
 
 interface Props {
   scenes: Scene[];
+  /** Wrap onto more lines instead of scrolling sideways. */
+  isWrapped?: boolean;
 }
 
 export const SceneList = (props: Props) => {
-  const { scenes } = props;
+  const { scenes, isWrapped } = props;
 
   if (!scenes.length) return null;
 
   return (
-    <div className={styles.list}>
+    <div className={classes(styles.list, isWrapped && styles.wrapped)}>
       {scenes.map((scene) => {
         const isActive = scene.status?.active && scene.status.active !== 'inactive';
 

@@ -5,6 +5,13 @@
   padding: 2px var(--space-medium) var(--space-xsmall);
   overflow-x: auto;
   scrollbar-width: none;
+
+  &.wrapped {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
 }
 
 .scene {

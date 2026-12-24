@@ -164,3 +164,24 @@ export const getDeviceTargets = (resources: Resources, device: Device) => {
 
   return { places: [...places], scenes: [...scenes] };
 };
+
+export const getGroupPath = (group: Group) =>
+  `/${group.type === 'zone' ? 'zones' : 'rooms'}/${group.id}`;
+
+/** Switches and sensors whose setup (from the Hue app) acts on this room or zone. */
+export const getGroupAccessories = (resources: Resources, group: Group) => {
+  const deviceIds = new Set<string>();
+
+  for (const behavior of getResourcesOfType(resources, 'behavior_instance')) {
+    if (!behavior.enabled) continue;
+
+    const identifiers = collectIdentifiers(behavior.configuration);
+    if (!identifiers.some((identifier) => identifier.rid === group.id)) continue;
+
+    for (const { rid, rtype } of identifiers) {
+      if (rtype === 'device') deviceIds.add(rid);
+    }
+  }
+
+  return getAccessories(resources).filter((device) => deviceIds.has(device.id));
+};

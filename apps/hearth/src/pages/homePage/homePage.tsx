@@ -1,19 +1,13 @@
 import * as React from 'react';
-import { CircleNotchIcon, GearSixIcon, XIcon } from '@phosphor-icons/react';
+import { CircleNotchIcon, GearSixIcon } from '@phosphor-icons/react';
 import { classes } from '@mono/shared/utils';
 
 import { AccessoryCard } from 'components/accessoryCard/accessoryCard.tsx';
+import { ErrorBanner } from 'components/errorBanner/errorBanner.tsx';
 import { GroupCard } from 'components/groupCard/groupCard.tsx';
 import { LightTile } from 'components/lightTile/lightTile.tsx';
 import { Toggle } from 'components/toggle/toggle.tsx';
-import {
-  dismissError,
-  forgetBridge,
-  getErrorMessage,
-  listenToEvents,
-  updateResource,
-  UNAUTHORISED_MESSAGE,
-} from 'services/bridge.ts';
+import { forgetBridge, getErrorMessage, updateResource } from 'services/bridge.ts';
 import { type Connection, useBridgeStore } from 'stores/bridgeStore.ts';
 import {
   getAccessories,
@@ -37,10 +31,7 @@ export const HomePage = () => {
   const resources = useBridgeStore((state) => state.resources);
   const hasLoadedResources = useBridgeStore((state) => state.hasLoadedResources);
   const connection = useBridgeStore((state) => state.connection);
-  const error = useBridgeStore((state) => state.error);
   const [isSettingsOpen, setIsSettingsOpen] = React.useState(false);
-
-  React.useEffect(() => listenToEvents(), []);
 
   const handleForget = () => {
     if (
@@ -113,29 +104,7 @@ export const HomePage = () => {
         </div>
       )}
 
-      {error && (
-        <div role="alert" className={styles.error}>
-          <span>{error}</span>
-          {error === UNAUTHORISED_MESSAGE ? (
-            <button
-              type="button"
-              onClick={() => void forgetBridge()}
-              className={styles.dangerButton}
-            >
-              Pair again
-            </button>
-          ) : (
-            <button
-              type="button"
-              aria-label="Dismiss"
-              onClick={dismissError}
-              className={styles.iconButton}
-            >
-              <XIcon />
-            </button>
-          )}
-        </div>
-      )}
+      <ErrorBanner />
 
       {!hasLoadedResources ? (
         <div className={styles.loading}>
