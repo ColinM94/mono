@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-Philips Hue controller: a Vite + React 19 + TypeScript app that controls the lights, rooms, zones, scenes and sensors on a Hue bridge on the local network. Part of the personal pnpm monorepo (`apps/hue`). Not hosted anywhere: it has to run on a machine on the same network as the bridge.
+Hearth, a home controller: a Vite + React 19 + TypeScript app that controls the lights, rooms, zones, scenes and sensors on a Philips Hue bridge on the local network (heating via FRITZ!Box is planned). Part of the personal pnpm monorepo (`apps/hearth`). Not hosted anywhere: it has to run on a machine on the same network as the bridge.
 
 ## Commands
 
-Run from the monorepo root with the `hue:` alias (e.g. `pnpm hue: dev`), or from this folder directly:
+Run from the monorepo root with the `hearth:` alias (e.g. `pnpm hearth: dev`), or from this folder directly:
 
 - `pnpm dev` — Vite dev server, also reachable from phones on the network (`--host`)
 - `pnpm start` — production build, then `vite preview --host` (the bridge API works there too)

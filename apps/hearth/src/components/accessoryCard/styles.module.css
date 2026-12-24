@@ -68,3 +68,13 @@
     color: var(--color-danger);
   }
 }
+
+.targets {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.targetNames {
+  color: var(--color-text);
+  font-weight: 600;
+}

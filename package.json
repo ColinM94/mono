@@ -6,7 +6,7 @@
     "avalon:": "pnpm --filter avalon",
     "bullet-journal:": "pnpm --filter bullet-journal",
     "drunk:": "pnpm --filter drunk",
-    "hue:": "pnpm --filter hue",
+    "hearth:": "pnpm --filter hearth",
     "my-website:": "pnpm --filter my-website",
     "ui:": "pnpm --filter @mono/ui",
     "firebase:": "pnpm --filter firebase",

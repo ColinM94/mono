@@ -73,7 +73,7 @@ export const HomePage = () => {
             <span className={classes(styles.dot, styles[connection])} />
             {bridge.name} · {CONNECTION_LABELS[connection]}
           </span>
-          <h1 className={styles.heading}>{hasLoadedResources ? heading : 'Hue'}</h1>
+          <h1 className={styles.heading}>{hasLoadedResources ? heading : 'Hearth'}</h1>
         </div>
 
         <div className={styles.actions}>

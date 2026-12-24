@@ -16,7 +16,7 @@ import { Toggle } from 'components/toggle/toggle.tsx';
 import { updateResource } from 'services/bridge.ts';
 import { useBridgeStore } from 'stores/bridgeStore.ts';
 import { type Button, type Device } from 'types/hue.ts';
-import { getDeviceService } from 'utils/resources.ts';
+import { getDeviceService, getDeviceTargets } from 'utils/resources.ts';
 import { formatTimeAgo } from 'utils/time.ts';
 
 import styles from './styles.module.css';
@@ -93,6 +93,7 @@ export const AccessoryCard = (props: Props) => {
   }
 
   const DeviceIcon = motion ? PersonSimpleWalkIcon : ToggleRightIcon;
+  const targets = getDeviceTargets(resources, device);
 
   return (
     <div className={styles.card}>
@@ -112,6 +113,13 @@ export const AccessoryCard = (props: Props) => {
           />
         )}
       </div>
+
+      {targets.places.length > 0 && (
+        <p className={styles.targets}>
+          Controls <span className={styles.targetNames}>{targets.places.join(', ')}</span>
+          {targets.scenes.length > 0 && ` · ${targets.scenes.join(', ')}`}
+        </p>
+      )}
 
       {readings.length > 0 && (
         <div className={styles.readings}>

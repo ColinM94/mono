@@ -4,6 +4,7 @@ import {
   type GroupedLight,
   type HueResource,
   type Light,
+  type ResourceIdentifier,
   type ResourceOfType,
   type ResourceType,
   type Scene,
@@ -125,3 +126,41 @@ export const getDeviceService = <T extends ResourceType>(
   device: Device,
   type: T,
 ) => getService(resources, device, type) as ResourceOfType<T> | undefined;
+
+const collectIdentifiers = (value: unknown, found: ResourceIdentifier[] = []) => {
+  if (Array.isArray(value)) {
+    for (const item of value) collectIdentifiers(item, found);
+  } else if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    if (typeof record.rid === 'string' && typeof record.rtype === 'string') {
+      found.push({ rid: record.rid, rtype: record.rtype });
+    } else {
+      for (const item of Object.values(record)) collectIdentifiers(item, found);
+    }
+  }
+  return found;
+};
+
+/** Names of the rooms, zones and lights a switch acts on, and the scenes it recalls. */
+export const getDeviceTargets = (resources: Resources, device: Device) => {
+  const places = new Set<string>();
+  const scenes = new Set<string>();
+
+  for (const behavior of getResourcesOfType(resources, 'behavior_instance')) {
+    if (!behavior.enabled) continue;
+
+    const identifiers = collectIdentifiers(behavior.configuration);
+    if (!identifiers.some((identifier) => identifier.rid === device.id)) continue;
+
+    for (const { rid } of identifiers) {
+      const target = resources[rid];
+      if (target?.type === 'bridge_home') places.add('Whole home');
+      else if (target?.type === 'room' || target?.type === 'zone') {
+        places.add(target.metadata?.name ?? target.type);
+      } else if (target?.type === 'light') places.add(target.metadata.name);
+      else if (target?.type === 'scene') scenes.add(target.metadata.name);
+    }
+  }
+
+  return { places: [...places], scenes: [...scenes] };
+};

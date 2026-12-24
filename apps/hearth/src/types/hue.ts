@@ -111,8 +111,19 @@ export interface Button extends BaseResource {
   button?: { last_event?: string; button_report?: { updated: string; event: string } };
 }
 
+/**
+ * An automation, such as what a switch does when pressed (set up in the Hue app). Its
+ * configuration differs per script, but refers to devices, rooms and scenes as `{ rid, rtype }`.
+ */
+export interface BehaviorInstance extends BaseResource {
+  type: 'behavior_instance';
+  enabled: boolean;
+  metadata?: { name: string };
+  configuration: unknown;
+}
+
 export interface OtherResource extends BaseResource {
-  type: 'bridge' | 'entertainment' | 'behavior_instance' | 'geofence_client' | 'homekit';
+  type: 'bridge' | 'entertainment' | 'geofence_client' | 'homekit';
 }
 
 export type HueResource =
@@ -127,6 +138,7 @@ export type HueResource =
   | LightLevel
   | DevicePower
   | Button
+  | BehaviorInstance
   | OtherResource;
 
 export type ResourceType = HueResource['type'];

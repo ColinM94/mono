@@ -185,7 +185,7 @@ export const pairWithBridge = async (
   const response = await requestBridge(host, {
     method: 'POST',
     path: '/api',
-    body: JSON.stringify({ devicetype: `mono_hue#${computerName}` }),
+    body: JSON.stringify({ devicetype: `hearth#${computerName}` }),
   });
 
   const [result] = JSON.parse(response.body) as [

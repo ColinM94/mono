@@ -8,9 +8,9 @@
       "port": 5179
     },
     {
-      "name": "hue",
+      "name": "hearth",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--dir", "apps/hue", "dev", "--port", "5180", "--strictPort"],
+      "runtimeArgs": ["--dir", "apps/hearth", "dev", "--port", "5180", "--strictPort"],
       "port": 5180
     }
   ]
